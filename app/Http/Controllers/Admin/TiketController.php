@@ -11,12 +11,18 @@ use App\Models\Tiket;
 
 class TiketController extends Controller
 {
+    // ====================================
+    // LIST TIKET
+    // ====================================
     public function index()
     {
         $data = Tiket::latest()->paginate(10);
         return view('admin.tiket.index', compact('data'));
     }
 
+    // ====================================
+    // TAMBAH TIKET
+    // ====================================
     public function create()
     {
         $maskapai = Maskapai::all();
@@ -57,9 +63,12 @@ class TiketController extends Controller
             ->with('success', 'Tiket berhasil ditambahkan');
     }
 
+    // ====================================
+    // EDIT TIKET
+    // ====================================
     public function edit($id)
     {
-        $tiket = Tiket::findOrFail($id);
+        $tiket    = Tiket::findOrFail($id);
         $maskapai = Maskapai::all();
         $bandara  = Bandara::all();
 
@@ -98,6 +107,9 @@ class TiketController extends Controller
             ->with('success', 'Tiket berhasil diperbarui');
     }
 
+    // ====================================
+    // HAPUS TIKET
+    // ====================================
     public function destroy($id)
     {
         Tiket::destroy($id);
@@ -106,9 +118,9 @@ class TiketController extends Controller
             ->with('success', 'Tiket berhasil dihapus');
     }
 
-    // =======================
-    //  UBAH STATUS PESAWAT
-    // =======================
+    // ====================================
+    // UBAH STATUS TIKET
+    // ====================================
     public function status($id)
     {
         $tiket = Tiket::findOrFail($id);

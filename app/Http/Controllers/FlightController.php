@@ -7,66 +7,80 @@ use App\Models\Flight;
 
 class FlightController extends Controller
 {
-    // 🛫 Menampilkan semua data penerbangan
+    /*
+    |--------------------------------------------------------------------------
+    | LANDING PAGE
+    |--------------------------------------------------------------------------
+    */
     public function index()
     {
-        $tiket = Flight::all();
-        return view('tiket.index', compact('tiket'));
+        return view('home');
     }
 
-    // ➕ Form Tambah Data
-    public function create()
+    /*
+    |--------------------------------------------------------------------------
+    | SEARCH FLIGHT (AJAX + NORMAL)
+    |--------------------------------------------------------------------------
+    */
+    public function search(Request $request)
     {
-        return view('tiket.create');
+        $query = Flight::query();
+
+        // Filter asal
+        if ($request->filled('from')) {
+            $query->where('dari', $request->from);
+        }
+
+        // Filter tujuan
+        if ($request->filled('to')) {
+            $query->where('tujuan', $request->to);
+        }
+
+        // Filter tanggal
+        if ($request->filled('date')) {
+            $query->whereDate('tanggal', $request->date);
+        }
+
+        // Sorting
+        if ($request->filled('sort')) {
+            switch ($request->sort) {
+                case 'harga_asc':
+                    $query->orderBy('harga', 'asc');
+                    break;
+                case 'harga_desc':
+                    $query->orderBy('harga', 'desc');
+                    break;
+                case 'jam_asc':
+                    $query->orderBy('jam_berangkat', 'asc');
+                    break;
+                case 'jam_desc':
+                    $query->orderBy('jam_berangkat', 'desc');
+                    break;
+            }
+        } else {
+            $query->orderBy('jam_berangkat', 'asc');
+        }
+
+        // Pagination
+        $flights = $query->paginate(5)->withQueryString();
+
+        // AJAX request → return partial
+        if ($request->ajax()) {
+            return view('partials.flight-list', compact('flights'))->render();
+        }
+
+        // Normal request
+        return view('search', compact('flights'));
     }
 
-    // 💾 Simpan Data Baru
-    public function store(Request $request)
-    {
-        $request->validate([
-            'flight_number' => 'required',
-            'airline' => 'required',
-            'origin' => 'required',
-            'destination' => 'required',
-            'departure_time' => 'required',
-            'arrival_time' => 'required',
-            'price' => 'required|numeric',
-        ]);
-
-        Flight::create($request->all());
-        return redirect()->route('tiket.index')->with('success', '✅ Data penerbangan berhasil ditambahkan!');
-    }
-
-    // ✏️ Form Edit
-    public function edit($id)
+    /*
+    |--------------------------------------------------------------------------
+    | BOOKING PAGE
+    |--------------------------------------------------------------------------
+    */
+    public function booking($id)
     {
         $flight = Flight::findOrFail($id);
-        return view('tiket.edit', compact('flight'));
-    }
-
-    // 🔄 Update Data
-    public function update(Request $request, $id)
-    {
-        $request->validate([
-            'flight_number' => 'required',
-            'airline' => 'required',
-            'origin' => 'required',
-            'destination' => 'required',
-            'departure_time' => 'required',
-            'arrival_time' => 'required',
-            'price' => 'required|numeric',
-        ]);
-
-        $flight = Flight::findOrFail($id);
-        $flight->update($request->all());
-
-        return redirect()->route('tiket.index')->with('success', '✈️ Data penerbangan berhasil diperbarui!');
-    }
-
-    // 🗑️ Hapus Data
-    public function destroy($id)
-    {
-        Flight::destroy($id);
-        return redirect()->route('tiket.index')->with('success', '🗑️ Data penerbangan berhasil dihapus!');
+        return view('booking', compact('flight'));
     }
 }

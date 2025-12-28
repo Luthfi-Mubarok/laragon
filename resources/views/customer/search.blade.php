@@ -31,20 +31,52 @@
 <div class="container">
     <div class="search-box">
         <form action="{{ route('search.tiket') }}" method="GET" class="row g-3">
-            <div class="col-md-5">
-                <label>Tujuan</label>
-                <input type="text" name="tujuan" class="form-control" placeholder="Jakarta, Bali, Surabaya..." required>
-            </div>
+
+            <!-- BERANGKAT DARI -->
             <div class="col-md-4">
-                <label>Tanggal Berangkat</label>
-                <input type="date" name="tanggal" class="form-control" required>
+                <label>Berangkat Dari</label>
+                <input
+                    type="text"
+                    name="origin"
+                    class="form-control"
+                    placeholder="Jakarta"
+                    value="{{ request('origin') }}"
+                    required
+                >
             </div>
+
+            <!-- TUJUAN -->
+            <div class="col-md-4">
+                <label>Tujuan</label>
+                <input
+                    type="text"
+                    name="destination"
+                    class="form-control"
+                    placeholder="Bali"
+                    value="{{ request('destination') }}"
+                    required
+                >
+            </div>
+
+            <!-- TANGGAL -->
             <div class="col-md-3">
-                <label>&nbsp;</label>
-                <button class="btn btn-primary w-100" style="padding: 10px; font-size: 18px;">
-                    Cari Tiket ✈️
+                <label>Tanggal Berangkat</label>
+                <input
+                    type="date"
+                    name="date"
+                    class="form-control"
+                    value="{{ request('date') }}"
+                    required
+                >
+            </div>
+
+            <!-- BUTTON -->
+            <div class="col-md-1 d-flex align-items-end">
+                <button class="btn btn-primary w-100" style="padding: 10px;">
+                    Cari
                 </button>
             </div>
+
         </form>
     </div>
 </div>

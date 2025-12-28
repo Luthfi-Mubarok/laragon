@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-5">
@@ -9,7 +8,7 @@
             <div class="card shadow-sm">
                 <div class="card-body">
 
-                    <h3 class="card-title mb-4 text-center">Login</h3>
+                    <h3 class="card-title mb-4 text-center">🔐 Login</h3>
 
                     {{-- Session Status --}}
                     @if (session('status'))
@@ -23,56 +22,69 @@
 
                         {{-- Email --}}
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
+                            <label class="form-label">Email</label>
                             <input
-                                id="email"
                                 type="email"
                                 name="email"
-                                class="form-control @error('email') is-invalid @enderror"
                                 value="{{ old('email') }}"
+                                class="form-control @error('email') is-invalid @enderror"
+                                placeholder="email@example.com"
                                 required
                                 autofocus
                             >
                             @error('email')
-                                <span class="text-danger small">{{ $message }}</span>
+                                <small class="text-danger">{{ $message }}</small>
                             @enderror
                         </div>
 
                         {{-- Password --}}
                         <div class="mb-3">
-                            <label for="password" class="form-label">Password</label>
+                            <label class="form-label">Password</label>
                             <input
-                                id="password"
                                 type="password"
                                 name="password"
                                 class="form-control @error('password') is-invalid @enderror"
+                                placeholder="Password"
                                 required
                             >
                             @error('password')
-                                <span class="text-danger small">{{ $message }}</span>
+                                <small class="text-danger">{{ $message }}</small>
                             @enderror
                         </div>
 
                         {{-- Remember Me --}}
                         <div class="mb-3 form-check">
-                            <input type="checkbox" class="form-check-input" id="remember_me" name="remember">
-                            <label class="form-check-label" for="remember_me">Remember me</label>
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                id="remember"
+                                name="remember"
+                            >
+                            <label class="form-check-label" for="remember">
+                                Remember me
+                            </label>
                         </div>
 
-                        {{-- Forgot Password + Login --}}
+                        {{-- Button --}}
                         <div class="d-flex justify-content-between align-items-center">
                             @if (Route::has('password.request'))
                                 <a class="small" href="{{ route('password.request') }}">
-                                    Forgot your password?
+                                    Lupa password?
                                 </a>
                             @endif
 
                             <button type="submit" class="btn btn-primary">
-                                Log in
+                                🚀 Login
                             </button>
                         </div>
-
                     </form>
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+                        Belum punya akun?
+                        <a href="{{ route('register') }}">Daftar sekarang</a>
+                    </p>
 
                 </div>
             </div>
@@ -80,5 +92,4 @@
         </div>
     </div>
 </div>
-
 @endsection

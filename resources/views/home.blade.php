@@ -2,155 +2,144 @@
 
 @section('content')
 <style>
-    body {
-        background: linear-gradient(180deg, #e3f2fd, #ffffff);
-        font-family: 'Poppins', sans-serif;
-    }
+body {
+    background: #f5f8ff;
+    font-family: 'Poppins', sans-serif;
+}
 
-    /* ✅ Hero Section */
-    .hero {
-        position: relative;
-        text-align: center;
-        padding: 120px 20px;
-        background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+.hero {
+    position: relative;
+    padding: 150px 20px;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80')
+        center/cover no-repeat;
+    border-radius: 0 0 40px 40px;
+    margin-bottom: -50px;
+}
 
-        color: white;
-    }
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    border-radius: 0 0 40px 40px;
+}
 
-    /* Overlay agar teks terlihat jelas */
-    .hero::before {
-        content: "";
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: rgba(0, 0, 0, 0.45); /* ubah 0.45 jadi 0.6 kalau masih kurang gelap */
-        z-index: 0;
-    }
+.hero h1,
+.hero p {
+    position: relative;
+    color: #fff;
+    z-index: 1;
+}
 
-    .hero h1, .hero p, .hero a {
-        position: relative;
-        z-index: 1;
-    }
+.search-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+    max-width: 900px;
+    margin: 30px auto 0;
+    position: relative;
+    z-index: 2;
+}
 
-    .hero h1 {
-        font-size: 3rem;
-        font-weight: 700;
-        color: #fff;
-        text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
-    }
+.search-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+}
 
-    .hero p {
-        color: #f0f0f0;
-        text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
-    }
-
-    .btn-primary {
-        background-color: #0d6efd;
-        border: none;
-        font-weight: 600;
-    }
-
-    .btn-primary:hover {
-        background-color: #084298;
-    }
-
-    /* ✅ Promo Section */
-    .promo-section {
-        padding: 60px 20px;
-        text-align: center;
-    }
-
-    .card {
-        border: none;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        transition: transform 0.2s ease;
-    }
-
-    .card:hover {
-        transform: translateY(-5px);
-    }
-
-    /* ✅ Tentang & Kontak */
-    #tentang, #kontak {
-        text-align: center;
-        padding: 60px 20px;
-    }
-
-    footer {
-        text-align: center;
-        padding: 20px;
-        background: #f8f9fa;
-    }
+.main-footer {
+    background: #263238;
+    color: #b0bec5;
+    padding: 40px 0;
+}
 </style>
 
-<!-- ✅ Hero Section -->
+{{-- HERO --}}
 <section class="hero">
-    <h1>✈️ Waktunya healing bareng travel terbaik!</h1>
-    <p class="lead">Liburan hemat, bersama travel hebat!</p>
-    <a href="{{ route('tiket.create') }}" class="btn btn-primary btn-lg mt-3">Lihat Daftar Penerbangan</a>
+    <h1 class="fw-bold">✈️ Waktunya Healing Bareng LutsalAirlines</h1>
+    <p>Cari tiket pesawat murah dengan cepat & mudah</p>
+
+    {{-- FORM SEARCH --}}
+    <form action="{{ route('tickets.search') }}" method="GET" class="search-box row g-3">
+        <div class="col-md-4">
+            <input type="text" name="from" class="form-control form-control-lg"
+                   placeholder="Dari (Jakarta)" required>
+        </div>
+
+        <div class="col-md-4">
+            <input type="text" name="to" class="form-control form-control-lg"
+                   placeholder="Tujuan (Bali)" required>
+        </div>
+
+        <div class="col-md-3">
+            <input type="date" name="date" class="form-control form-control-lg" required>
+        </div>
+
+        <div class="col-md-1 d-grid">
+            @auth
+                <button type="submit" class="btn btn-success btn-lg search-btn">
+                    🔍 Cari
+                </button>
+            @else
+                <a href="{{ route('login') }}"
+                   class="btn btn-warning btn-lg search-btn text-center">
+                    🔒 Login
+                </a>
+            @endauth
+        </div>
+    </form>
 </section>
 
-<!-- ✅ Promo Section -->
-<section class="promo-section">
-    <h2 class="mb-5">🔥 Impian liburanmu, kami bantu wujudkan!</h2>
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card p-3">
-                    <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=800&q=60" class="card-img-top rounded">
-                    <div class="card-body text-center">
-                        <h5>Jakarta ✈ Bali</h5>
-                        <p>Mulai dari <b>Rp 550.000</b></p>
-                        <a href="{{ route('tiket.create') }}" class="btn btn-outline-primary">Pesan Sekarang</a>
-                    </div>
+{{-- PROMO --}}
+<section class="container mt-5">
+    <h2 class="text-center fw-bold mb-4">🔥 Promo Terbaik</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=800&q=60"
+                     class="card-img-top">
+                <div class="card-body text-center">
+                    <h5>Jakarta ✈ Bali</h5>
+                    <p>Mulai Rp 550.000</p>
+                    <a href="#" class="btn btn-outline-primary">Pesan</a>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card p-3">
-                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=60" class="card-img-top rounded">
-                    <div class="card-body text-center">
-                        <h5>Surabaya ✈ Makassar</h5>
-                        <p>Mulai dari <b>Rp 600.000</b></p>
-                        <a href="{{ route('tiket.create') }}" class="btn btn-outline-primary">Pesan Sekarang</a>
-                    </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=60"
+                     class="card-img-top">
+                <div class="card-body text-center">
+                    <h5>Surabaya ✈ Makassar</h5>
+                    <p>Mulai Rp 600.000</p>
+                    <a href="#" class="btn btn-outline-primary">Pesan</a>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card p-3">
-                    <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?auto=format&fit=crop&w=800&q=60" class="card-img-top rounded">
-                    <div class="card-body text-center">
-                        <h5>Jakarta ✈ Bangkok</h5>
-                        <p>Mulai dari <b>Rp 1.200.000</b></p>
-                        <a href="{{ route('tiket.create') }}" class="btn btn-outline-primary">Pesan Sekarang</a>
-                    </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?auto=format&fit=crop&w=800&q=60"
+                     class="card-img-top">
+                <div class="card-body text-center">
+                    <h5>Jakarta ✈ Bangkok</h5>
+                    <p>Mulai Rp 1.200.000</p>
+                    <a href="#" class="btn btn-outline-primary">Pesan</a>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ✅ Tentang Kami -->
-<section id="tentang" class="mt-5">
-    <h2 class="text-center mb-3">Tentang Kami</h2>
-    <p class="text-center mx-auto" style="max-width: 700px;">
-        <b>lutsalAirlines</b> adalah platform pemesanan tiket pesawat modern yang memudahkan Anda menemukan
-        penerbangan terbaik dengan harga terjangkau. Kami bekerja sama dengan berbagai maskapai ternama
-        di Asia Tenggara untuk menghadirkan pengalaman terbang yang aman, nyaman, dan menyenangkan.
-    </p>
-</section>
-
-<!-- ✅ Kontak -->
-<section id="kontak" class="mt-5 mb-5">
-    <h2 class="text-center mb-3">Kontak Kami</h2>
-    <p class="text-center">📧 luthfimubarok1010@gmail.com | ☎️ +62 898 6234 697</p>
-    <div class="text-center">
-        <a href="mailto:luthfimubarok1010@gmail.com" class="btn btn-primary me-2">Kirim Email</a>
-        <a href="https://wa.me/628986234697" target="_blank" class="btn btn-success">Chat WhatsApp</a>
-    </div>
-</section>
-
-<!-- ✅ Footer -->
-<footer>
-    <p>© 2025 lutsalAirlines. Semua hak dilindungi.</p>
+{{-- FOOTER --}}
+<footer class="main-footer mt-5 text-center">
+    <p class="mb-0">© {{ date('Y') }} LutsalAirlines. All rights reserved.</p>
 </footer>
 @endsection

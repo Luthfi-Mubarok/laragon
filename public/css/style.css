@@ -1,0 +1,157 @@
+/* ================================
+   GLOBAL
+================================ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ================================
+   TITLE & HEADER
+================================ */
+.title {
+    text-align: center;
+    margin: 40px 0 20px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+/* ================================
+   SEARCH BOX
+================================ */
+.search-box {
+    background: #ffffff;
+    padding: 25px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.search-box input,
+.search-box button {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.search-box input {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+.search-box button {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-box button:hover {
+    background: #084298;
+}
+
+/* ================================
+   CARD (FLIGHT & BOOKING)
+================================ */
+.card {
+    background: #ffffff;
+    padding: 20px;
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card strong {
+    font-size: 18px;
+    color: #0d6efd;
+}
+
+.card p {
+    margin: 6px 0;
+}
+
+/* ================================
+   BUTTON
+================================ */
+.btn {
+    display: inline-block;
+    background: #0d6efd;
+    color: #ffffff;
+    padding: 10px 14px;
+    margin-top: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #084298;
+}
+
+/* ================================
+   BOOKING PAGE
+================================ */
+.booking-container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.booking-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.price {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+/* ================================
+   EMPTY STATE
+================================ */
+.empty {
+    text-align: center;
+    margin-top: 40px;
+    color: #777;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+    .search-box,
+    .card {
+        width: 90%;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+}

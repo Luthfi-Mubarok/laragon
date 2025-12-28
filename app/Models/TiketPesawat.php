@@ -9,13 +9,17 @@ class TiketPesawat extends Model
 {
     use HasFactory;
 
-    // Nama tabel (opsional, jika beda dari default "tiket_pesawats")
+    // Nama tabel yang digunakan
     protected $table = 'tiket_pesawat';
 
-    // Kolom yang bisa diisi massal
+    // Kolom yang bisa diisi melalui mass assignment
     protected $fillable = [
         'nama',
         'tujuan',
+        'tanggal',
+        'jam_berangkat',
+        'durasi',
+        'gate',
         'harga',
     ];
 }
